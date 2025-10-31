@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Album Automation UI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .panel {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 600px;
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            font-size: 20px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .test-group {
+            background: #f0fdf4;
+            border: 2px solid #86efac;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 500;
+            color: #166534;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: 500;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-start {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-start:active {
+            transform: translateY(0);
+        }
+
+        .btn-close {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-close:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-close:active {
+            transform: translateY(0);
+        }
+
+        .log-panel {
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .log-header {
+            background: #f3f4f6;
+            padding: 10px 15px;
+            font-weight: 600;
+            color: #374151;
+            border-bottom: 2px solid #e5e7eb;
+        }
+
+        .log-box {
+            background: #1f2937;
+            color: #10b981;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            padding: 15px;
+            height: 300px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .log-box::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .log-box::-webkit-scrollbar-track {
+            background: #111827;
+        }
+
+        .log-box::-webkit-scrollbar-thumb {
+            background: #4b5563;
+            border-radius: 4px;
+        }
+
+        .log-box::-webkit-scrollbar-thumb:hover {
+            background: #6b7280;
+        }
+
+        .timestamp {
+            color: #60a5fa;
+        }
+
+        @media (max-width: 640px) {
+            .button-group {
+                flex-direction: column;
+            }
+
+            .log-box {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <div class="header">
+            Album Automation UI
+        </div>
+        <div class="content">
+            <div class="test-group">
+                ✅ ScriptUI Loaded!
+            </div>
+            <div class="button-group">
+                <button class="btn-start" onclick="startProcessing()">Start Processing</button>
+                <button class="btn-close" onclick="closeWindow()">Close</button>
+            </div>
+            <div class="log-panel">
+                <div class="log-header">Log</div>
+                <div class="log-box" id="logBox"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function getTimestamp() {
+            const now = new Date();
+            return now.toLocaleTimeString();
+        }
+
+        function log(message) {
+            const logBox = document.getElementById('logBox');
+            const timestamp = `<span class="timestamp">[${getTimestamp()}]</span>`;
+            logBox.innerHTML += `${timestamp} ${message}\n`;
+            logBox.scrollTop = logBox.scrollHeight;
+        }
+
+        function startProcessing() {
+            log('Start button clicked. ScriptUI is working.');
+
+            // Simulate processing with additional logs
+            setTimeout(() => {
+                log('Initializing processing pipeline...');
+            }, 500);
+
+            setTimeout(() => {
+                log('Loading album data...');
+            }, 1000);
+
+            setTimeout(() => {
+                log('Processing complete! ✓');
+            }, 1500);
+        }
+
+        function closeWindow() {
+            log('Close button clicked. Window will close.');
+            setTimeout(() => {
+                window.close();
+                // If window.close() doesn't work (some browsers block it), show message
+                setTimeout(() => {
+                    log('Please close this window/tab manually if it did not close automatically.');
+                }, 100);
+            }, 500);
+        }
+
+        // Initialize
+        window.onload = function() {
+            log('✅ Album Automation UI loaded.');
+            log('UI panel is now visible.');
+        };
+    </script>
+</body>
+</html>
